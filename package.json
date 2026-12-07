@@ -1,0 +1,40 @@
+{
+  "name": "dsh-tsc-max",
+  "version": "3.6.0",
+  "description": "dsh-TSC-MAX: append configured prompts to a submitted user message when trigger conditions and scope match, plus a one-click whale that rewrites the composer draft. Rules and options live in the settings page.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    "./client": "./lib/client.js",
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.mjs\"",
+    "simulate": "node scripts/simulate.mjs",
+    "icons": "node scripts/preview/paths.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "prompt",
+    "prompt-injection"
+  ],
+  "license": "MIT"
+}

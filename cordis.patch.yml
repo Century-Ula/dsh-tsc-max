@@ -1,0 +1,17 @@
+# dsh-TSC-MAX bundle patch.
+#
+# Inserted by the bundle loader when the package is listed in the profile's
+# `dsh.profile.bundles`. The row id is what the profile patch targets when
+# overriding config:
+#
+#   - id: dsh-tsc-max
+#     config:
+#       enabled: true
+#       logLevel: debug
+#
+# The same `- id / name / config` row can also be written straight into the
+# profile patch, which is how this plugin is brought up for local development
+# (live reload, no restart).
+- insert:
+    - id: dsh-tsc-max
+      name: dsh-tsc-max
