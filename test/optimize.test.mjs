@@ -255,6 +255,92 @@ test('a leaking first attempt is retried once with the strict prompt', async () 
   assert.equal(systems[0].includes('上一轮你把思考过程写进了答案'), false)
 })
 
+test('narration outside the markers is ignored when the marked answer is usable', async () => {
+  const raw =
+    'The user wants me to polish a draft.\nI should keep the meaning.\n\n' +
+    '<<<PROMPT>>>请在不新增需求的前提下，把验收标准写得更清楚。<<<END>>>'
+  let call = 0
+  const llm = {
+    stream: async () => {
+      call += 1
+      return streamOf([{ text: raw }])
+    },
+  }
+  const optimizer = createOptimizer({ getLlm: () => llm, getSelection: () => selection, currentConfig: baseConfig })
+  const result = await optimizer.optimize({ text: '帮我把验收标准写清楚' })
+  assert.equal(result.text, '请在不新增需求的前提下，把验收标准写得更清楚。')
+  assert.equal(call, 1)
+  assert.equal(needsStrictRetry(raw, '帮我把验收标准写清楚'), false)
+  assert.equal(cleanOutput(raw), result.text)
+})
+
+test('narration inside the markers is still rejected and reported as a leak', async () => {
+  let call = 0
+  const llm = {
+    stream: async () => {
+      call += 1
+      return streamOf([
+        {
+          text:
+            '<<<PROMPT>>>The user wants a polish.\nI should keep the meaning.<<<END>>>',
+        },
+      ])
+    },
+  }
+  const optimizer = createOptimizer({ getLlm: () => llm, getSelection: () => selection, currentConfig: baseConfig })
+  await assert.rejects(
+    () => optimizer.optimize({ text: '帮我把这句话写清楚' }),
+    (error) => error.code === 'REASONING_LEAK' && error.status === 502,
+  )
+  assert.equal(call, 2)
+})
+
+test('an empty marked body is unusable and is not written back', async () => {
+  let call = 0
+  const llm = {
+    stream: async () => {
+      call += 1
+      return streamOf(['<<<PROMPT>>><<<END>>>'])
+    },
+  }
+  const optimizer = createOptimizer({ getLlm: () => llm, getSelection: () => selection, currentConfig: baseConfig })
+  await assert.rejects(
+    () => optimizer.optimize({ text: '帮我把这句话写清楚' }),
+    (error) => error.code === 'EMPTY_RESULT' && error.status === 502,
+  )
+  assert.equal(call, 2)
+})
+
+test('attempt diagnostics carry timing and flags but not draft or model text', async () => {
+  const draft = '需要保密的草稿内容'
+  const answer = '需要保密的模型正文'
+  const logs = []
+  const llm = {
+    stream: async () => streamOf([`<<<PROMPT>>>${answer}<<<END>>>`]),
+  }
+  const optimizer = createOptimizer({
+    getLlm: () => llm,
+    getSelection: () => selection,
+    currentConfig: baseConfig,
+    log: (level, message) => logs.push({ level, message }),
+    now: (() => {
+      let t = 100
+      return () => (t += 25)
+    })(),
+  })
+  await optimizer.optimize({ text: draft })
+  const line = logs.find((entry) => entry.message.includes('attempt=1'))
+  assert.ok(line)
+  assert.equal(line.level, 'info')
+  assert.match(line.message, /strict=false/)
+  assert.match(line.message, /durationMs=\d+/)
+  assert.match(line.message, /marked=true/)
+  assert.match(line.message, /issue=ok/)
+  const joined = logs.map((entry) => entry.message).join('\n')
+  assert.equal(joined.includes(draft), false)
+  assert.equal(joined.includes(answer), false)
+})
+
 test('a model that keeps narrating is reported instead of written back', async () => {
   const llm = { stream: async () => streamOf(['The user wants a polish.\nI should keep the meaning.']) }
   const optimizer = createOptimizer({ getLlm: () => llm, getSelection: () => selection, currentConfig: baseConfig })

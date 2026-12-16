@@ -1,0 +1,239 @@
+{
+  "schema": 2,
+  "name": "dsh-tsc-max",
+  "version": "3.6.2",
+  "archive": "dsh-tsc-max-3.6.2.zip",
+  "archiveBytes": 209111,
+  "archiveSha256": "a3781c073da8cd51539b06849efc850e1591669ce683ca889d5023dbb45faec6",
+  "archiveSha256File": "dsh-tsc-max-3.6.2.zip.sha256",
+  "builtAtUtc": "2026-12-16T08:37:21.676Z",
+  "sourceRoot": "dsh-TSC-MAX",
+  "tool": "packaging/release-tools.mjs",
+  "archiveRoot": "plugin directory root (no extra wrapper directory)",
+  "skippedManifestEntries": [],
+  "generated": [
+    "BUILD_INFO.json",
+    "DEPENDENCIES.md"
+  ],
+  "sourceFileCount": 24,
+  "entryCount": 26,
+  "redactedEntries": [
+    "docs/maintenance-log.md"
+  ],
+  "runtimeCoverage": {
+    "ok": true,
+    "plugin": "dsh-TSC-MAX",
+    "runtimeRefCount": 4,
+    "checked": [
+      {
+        "ref": "lib/index.js",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "lib/client.js",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "package.json",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "cordis.patch.yml",
+        "pattern": false,
+        "present": true
+      }
+    ],
+    "missing": [],
+    "manifestGaps": [],
+    "archiveFileCount": 26,
+    "archivePaths": [
+      "BUILD_INFO.json",
+      "CHANGELOG.md",
+      "cordis.patch.yml",
+      "DEPENDENCIES.md",
+      "docs/icon-design.md",
+      "docs/icon/before-after.png",
+      "docs/icon/context.png",
+      "docs/icon/size-live.png",
+      "docs/icon/size-matrix.png",
+      "docs/icon/variants.png",
+      "docs/maintenance-log.md",
+      "docs/optimize-benchmark.md",
+      "docs/optimize-contract.md",
+      "docs/README.full.md",
+      "lib/api.js",
+      "lib/client.js",
+      "lib/config.js",
+      "lib/index.js",
+      "lib/match.js",
+      "lib/merge.js",
+      "lib/optimize.js",
+      "lib/plan.js",
+      "lib/rules.js",
+      "lib/whale.js",
+      "package.json",
+      "README.md"
+    ]
+  },
+  "entries": [
+    {
+      "path": "BUILD_INFO.json",
+      "bytes": 4045,
+      "sha256": "b02d59e2e6f0d68bb3cfe68ad41d87e72fa51ab2eb089ef3a1a11d3fa81c1d58",
+      "method": 8
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1299,
+      "sha256": "42f2e59bf5dd7e53bbdd1ae5efc2719d53164af945bbc47c4a704783a2178985",
+      "method": 8
+    },
+    {
+      "path": "cordis.patch.yml",
+      "bytes": 527,
+      "sha256": "150390c3bd011823a6bf59f2f05d889aee545840bd6f2a4b7eec8da62d414cc3",
+      "method": 8
+    },
+    {
+      "path": "DEPENDENCIES.md",
+      "bytes": 696,
+      "sha256": "66e67ed0817465e62843a18ccc67972ff989d450999b476b4cd321cb35ece105",
+      "method": 8
+    },
+    {
+      "path": "docs/icon-design.md",
+      "bytes": 12601,
+      "sha256": "ad05618579093d9c9ea9c6eee096422787dea9b1c18d84a0c129d2a0f7667a97",
+      "method": 8
+    },
+    {
+      "path": "docs/icon/before-after.png",
+      "bytes": 18022,
+      "sha256": "fcba96e14cbf213f755ffb8fa4e463154bb120536d89cc590f0d69424c9e18e8",
+      "method": 8
+    },
+    {
+      "path": "docs/icon/context.png",
+      "bytes": 16292,
+      "sha256": "cfab07087b24045f55d59a9e8aad806ef53e41c077414d98ef40f4c3ebd79401",
+      "method": 8
+    },
+    {
+      "path": "docs/icon/size-live.png",
+      "bytes": 18638,
+      "sha256": "051c36e4e71d836f59f213d04480126b76b40853a91e84feab06a5aee50aa69e",
+      "method": 8
+    },
+    {
+      "path": "docs/icon/size-matrix.png",
+      "bytes": 28357,
+      "sha256": "138bed524448531689f72583dae46e1c7d9e4f264ffaa1e79b5641825679067c",
+      "method": 8
+    },
+    {
+      "path": "docs/icon/variants.png",
+      "bytes": 25145,
+      "sha256": "67111b4464e837fd5a6c457afa55ee4dcbc3c70294dc6dacdb32ea5efa736163",
+      "method": 8
+    },
+    {
+      "path": "docs/maintenance-log.md",
+      "bytes": 44231,
+      "sha256": "b11fc30a92765670ac8138badbd13d9acc0978a2e98015b20493e2efb88c76a0",
+      "method": 8
+    },
+    {
+      "path": "docs/optimize-benchmark.md",
+      "bytes": 8016,
+      "sha256": "f8c3305abe876d493190801a2ae6b2b98925d387d1f60aececa7acfcf067840e",
+      "method": 8
+    },
+    {
+      "path": "docs/optimize-contract.md",
+      "bytes": 6852,
+      "sha256": "317c859a4af409e6b9c8a964428aeb3b9f711d1b80f94dd33f759c4120a07a1c",
+      "method": 8
+    },
+    {
+      "path": "docs/README.full.md",
+      "bytes": 5685,
+      "sha256": "c1fb16eb5467b9c10962a7c171e9a6a532bb01d6f1172fdb28aaca2f7badb8c5",
+      "method": 8
+    },
+    {
+      "path": "lib/api.js",
+      "bytes": 20001,
+      "sha256": "aec916e5b831e3140db566e08f01808f6cffd49073cebc4ddd2983af0945b868",
+      "method": 8
+    },
+    {
+      "path": "lib/client.js",
+      "bytes": 53166,
+      "sha256": "dd6076587a3aa3503290135a9ac8b12ac763a1d0d2e5253797f1f2fa292fd58a",
+      "method": 8
+    },
+    {
+      "path": "lib/config.js",
+      "bytes": 13645,
+      "sha256": "641dc2ee6fde08b6522e9434289e8f89e773ddb1dfea49254b6fe865b349877e",
+      "method": 8
+    },
+    {
+      "path": "lib/index.js",
+      "bytes": 17878,
+      "sha256": "0ec7cc0b32c70b810b57dbf3bf7de56b853d763bf5dba66fa4d37fa404f5fc50",
+      "method": 8
+    },
+    {
+      "path": "lib/match.js",
+      "bytes": 6402,
+      "sha256": "b45b6c5d3c4f5801f48b2b8ab1858e95f42d96d87a61019f4b090599800a5826",
+      "method": 8
+    },
+    {
+      "path": "lib/merge.js",
+      "bytes": 6877,
+      "sha256": "f0f6e39f2e4bc74dc6d9f8958bfc7152a73aa2a344092758905901ac0e43e25d",
+      "method": 8
+    },
+    {
+      "path": "lib/optimize.js",
+      "bytes": 21986,
+      "sha256": "b377babf31325f613f31fe21e8e6772472c85ec0055ec4f8c2e7dadba8cb3978",
+      "method": 8
+    },
+    {
+      "path": "lib/plan.js",
+      "bytes": 5923,
+      "sha256": "4551eb0188ae0f9789457234684606a457b1c5656dad45ae7b558617c3f11ce3",
+      "method": 8
+    },
+    {
+      "path": "lib/rules.js",
+      "bytes": 9918,
+      "sha256": "74ad74360aff7621db8d2e3d01c41cb90c2506c3319a1852c108e80483287564",
+      "method": 8
+    },
+    {
+      "path": "lib/whale.js",
+      "bytes": 6567,
+      "sha256": "a2ec3006031a399993d4b2b017ed8624c68802c66c2156721d73baf0a708dbc4",
+      "method": 8
+    },
+    {
+      "path": "package.json",
+      "bytes": 985,
+      "sha256": "b387dc4853700514d73ec5353f82734d0827f66e0366858f8bc99e4bd874dec0",
+      "method": 8
+    },
+    {
+      "path": "README.md",
+      "bytes": 5211,
+      "sha256": "056d4b5a88439788a2953c2f7a5387866f3590be299c4a9fa367fe91e45ccdca",
+      "method": 8
+    }
+  ]
+}

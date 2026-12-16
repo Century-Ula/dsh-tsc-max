@@ -1,6 +1,6 @@
 {
   "name": "dsh-tsc-max",
-  "version": "3.6.1",
+  "version": "3.6.2",
   "description": "dsh-TSC-MAX: append configured prompts to a submitted user message when trigger conditions and scope match, plus a one-click whale that rewrites the composer draft. Rules and options live in the settings page.",
   "type": "module",
   "main": "./lib/index.js",

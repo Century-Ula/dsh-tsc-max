@@ -1,4 +1,4 @@
-# dsh-TSC-MAX（3.6.1）
+# dsh-TSC-MAX（3.6.2）
 
 > DSH 提示词增强插件：按规则把补充提示词追加进你提交的消息，再配一颗输入框里的「一键优化」鲸鱼。
 
@@ -14,7 +14,7 @@ dsh-TSC-MAX 解决两件具体的事。第一，**规则化追加**：每条规�
 2. profile 的 `package.json` 加 `"dsh-tsc-max": "link:C:/SSP/E/dsh-TSC-MAX"`，并把 `dsh-tsc-max` 登记进 `dsh.profile.bundles`；
 3. 把 `cordis.patch.yml` 的 `- id: dsh-tsc-max` 行并进 profile patch 层。
 
-打包产物 `dsh-tsc-max-3.6.0.zip` 随本仓库 Release 附件发布（下载：https://github.com/Century-Ula/dsh-tsc-max/releases/tag/v3.6.0），本地生成位置 `C:/SSP/E/releases/dsh-tsc-max-3.6.0.zip`。
+打包产物 `dsh-tsc-max-3.6.2.zip` 随本仓库 Release 附件发布（下载：https://github.com/Century-Ula/dsh-tsc-max/releases/tag/v3.6.2），本地生成位置 `C:/SSP/E/releases/dsh-tsc-max-3.6.2.zip`。
 
 ## 使用方法
 
@@ -75,6 +75,7 @@ node scripts/simulate.mjs
 
 ## 版本与更新记录
 
+- **3.6.2**：修复一键优化守卫误判——有标记时只验收标记内正文，标记外的自述不再导致合法答案被重试或误报 `REASONING_LEAK`；真正无标记或标记内自述的答案仍被拒绝。新增不含草稿/模型原文的尝试诊断日志。129 项测试通过；固定延迟替身受控复测通过，真机修复后多轮实测仍待补采。
 - **3.6.0**：输入框鲸鱼换成官方鲸鱼图形，`compact`/`detail` 两档同形（调用方与测试签名不变）。
 - **3.5.0**：输入框那排图标放大到 20px。
 - **3.4.0**：优化器默认产出「可执行规格」，而非泛泛的润色稿。
