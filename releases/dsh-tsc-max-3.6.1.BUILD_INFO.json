@@ -4,9 +4,9 @@
   "version": "3.6.1",
   "archive": "dsh-tsc-max-3.6.1.zip",
   "archiveBytes": 207604,
-  "archiveSha256": "df1e416f278ea67769f92d71ef41daa42c3b70b6606728ed3426ac94f6e15777",
+  "archiveSha256": "ccb0b52ebfb96545e13a76ec88f8b7a2dbd30848d9a361f7a2ae04f4f978a0b7",
   "archiveSha256File": "dsh-tsc-max-3.6.1.zip.sha256",
-  "builtAtUtc": "2026-12-16T06:43:31.810Z",
+  "builtAtUtc": "2026-12-16T06:56:19.382Z",
   "sourceRoot": "dsh-TSC-MAX",
   "tool": "packaging/release-tools.mjs",
   "archiveRoot": "plugin directory root (no extra wrapper directory)",
@@ -82,7 +82,7 @@
     {
       "path": "BUILD_INFO.json",
       "bytes": 4044,
-      "sha256": "76f22c84e8aaf1f12d77a4dd4565384aefd3d841dbc67b413f235afe763999b6",
+      "sha256": "aebdf334e84956a38c9cf26936d413eb29cbf55267b192d62c001417368b0c18",
       "method": 8
     },
     {
